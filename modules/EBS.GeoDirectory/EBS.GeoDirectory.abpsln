@@ -1,0 +1,7 @@
+{
+  "modules": {
+    "EBS.GeoDirectory": {
+      "path": "EBS.GeoDirectory.abpmdl"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EBS.Gateway</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EBS.Gateway.Application.Contracts\EBS.Gateway.Application.Contracts.csproj" />
+    <ProjectReference Include="..\..\modules\EBS.GeoDirectory\src\EBS.GeoDirectory.HttpApi\EBS.GeoDirectory.HttpApi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.Account.HttpApi" Version="9.0.2" />
+    <PackageReference Include="Volo.Abp.Identity.HttpApi" Version="9.0.2" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.HttpApi" Version="9.0.2" />
+    <PackageReference Include="Volo.Abp.TenantManagement.HttpApi" Version="9.0.2" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.HttpApi" Version="9.0.2" />
+    <PackageReference Include="Volo.Abp.SettingManagement.HttpApi" Version="9.0.2" />
+  </ItemGroup>
+
+</Project>

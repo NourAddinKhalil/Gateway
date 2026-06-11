@@ -1,0 +1,79 @@
+{
+  "folders": {
+    "items": {
+      "src": {},
+      "test": {},
+      "host": {}
+    }
+  },
+  "packages": {
+    "EBS.GeoDirectory.Domain.Shared": {
+      "path": "src/EBS.GeoDirectory.Domain.Shared/EBS.GeoDirectory.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.Domain": {
+      "path": "src/EBS.GeoDirectory.Domain/EBS.GeoDirectory.Domain.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.Application.Contracts": {
+      "path": "src/EBS.GeoDirectory.Application.Contracts/EBS.GeoDirectory.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.Application": {
+      "path": "src/EBS.GeoDirectory.Application/EBS.GeoDirectory.Application.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.EntityFrameworkCore": {
+      "path": "src/EBS.GeoDirectory.EntityFrameworkCore/EBS.GeoDirectory.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.MongoDB": {
+      "path": "src/EBS.GeoDirectory.MongoDB/EBS.GeoDirectory.MongoDB.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.HttpApi": {
+      "path": "src/EBS.GeoDirectory.HttpApi/EBS.GeoDirectory.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.HttpApi.Client": {
+      "path": "src/EBS.GeoDirectory.HttpApi.Client/EBS.GeoDirectory.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "EBS.GeoDirectory.TestBase": {
+      "path": "test/EBS.GeoDirectory.TestBase/EBS.GeoDirectory.TestBase.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.EntityFrameworkCore.Tests": {
+      "path": "test/EBS.GeoDirectory.EntityFrameworkCore.Tests/EBS.GeoDirectory.EntityFrameworkCore.Tests.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.MongoDB.Tests": {
+      "path": "test/EBS.GeoDirectory.MongoDB.Tests/EBS.GeoDirectory.MongoDB.Tests.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.Domain.Tests": {
+      "path": "test/EBS.GeoDirectory.Domain.Tests/EBS.GeoDirectory.Domain.Tests.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.Application.Tests": {
+      "path": "test/EBS.GeoDirectory.Application.Tests/EBS.GeoDirectory.Application.Tests.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.HttpApi.Host": {
+      "path": "host/EBS.GeoDirectory.HttpApi.Host/EBS.GeoDirectory.HttpApi.Host.abppkg",
+      "folder": "host"
+    },
+    "EBS.GeoDirectory.HttpApi.Client.ConsoleTestApp": {
+      "path": "test/EBS.GeoDirectory.HttpApi.Client.ConsoleTestApp/EBS.GeoDirectory.HttpApi.Client.ConsoleTestApp.abppkg",
+      "folder": "test"
+    },
+    "EBS.GeoDirectory.AuthServer": {
+      "path": "host/EBS.GeoDirectory.AuthServer/EBS.GeoDirectory.AuthServer.abppkg",
+      "folder": "host"
+    },
+    "EBS.GeoDirectory.Host.Shared": {
+      "path": "host/EBS.GeoDirectory.Host.Shared/EBS.GeoDirectory.Host.Shared.abppkg",
+      "folder": "host"
+    }
+  }
+}
