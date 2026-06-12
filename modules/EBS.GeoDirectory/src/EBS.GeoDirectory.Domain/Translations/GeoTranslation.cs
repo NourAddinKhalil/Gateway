@@ -8,18 +8,20 @@ public class GeoTranslation : Entity<Guid>
     public GeoEntityType EntityType { get; set; }
     public Guid EntityId { get; set; }
     public string LanguageCode { get; set; }
-    public string Name { get; set; }
+    public string FieldName { get; set; }
+    public string Value { get; set; }
 
     protected GeoTranslation()
     {
     }
 
-    public GeoTranslation(Guid id, GeoEntityType entityType, Guid entityId, string languageCode, string name)
+    public GeoTranslation(Guid id, GeoEntityType entityType, Guid entityId, string languageCode, string fieldName, string value)
         : base(id)
     {
         EntityType = entityType;
         EntityId = entityId;
         LanguageCode = languageCode;
-        Name = name;
+        FieldName = fieldName;
+        Value = value;
     }
 }

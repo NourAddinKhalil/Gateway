@@ -5,7 +5,7 @@ namespace EBS.GeoDirectory.SubDistricts;
 
 public class GetSubDistrictsInput : PagedAndSortedResultRequestDto
 {
-    public string Filter { get; set; }
+    public string? Filter { get; set; }
     public Guid? DistrictId { get; set; }
     public bool? IsActive { get; set; }
 }

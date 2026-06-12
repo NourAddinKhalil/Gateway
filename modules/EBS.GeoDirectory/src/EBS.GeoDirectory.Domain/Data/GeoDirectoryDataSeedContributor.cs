@@ -71,8 +71,8 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
         var country = new Country(countryId, yemenData.Iso2 ?? "YE", yemenData.ArabicName, "Yemeni", true, 1);
         await _countryRepository.InsertAsync(country);
         
-        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Country, countryId, "ar", yemenData.ArabicName));
-        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Country, countryId, "en", yemenData.EnglishName));
+        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Country, countryId, "ar", "Name", yemenData.ArabicName));
+        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Country, countryId, "en", "Name", yemenData.EnglishName));
 
         var governorates = new List<Governorate>();
         var districts = new List<District>();
@@ -84,9 +84,10 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
         foreach (var govData in yemenData.Governorates)
         {
             var govId = _guidGenerator.Create();
-            governorates.Add(new Governorate(govId, countryId, govData.Id.ToString(), govData.NameAr, true, govOrder++));
-            translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Governorate, govId, "ar", govData.NameAr));
-            translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Governorate, govId, "en", govData.NameEn));
+            var govName = !string.IsNullOrWhiteSpace(govData.NameAr) ? govData.NameAr : (!string.IsNullOrWhiteSpace(govData.NameEn) ? govData.NameEn : "Unknown");
+            governorates.Add(new Governorate(govId, countryId, govData.Id.ToString(), govName, true, govOrder++));
+            if (!string.IsNullOrWhiteSpace(govData.NameAr)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Governorate, govId, "ar", "Name", govData.NameAr));
+            if (!string.IsNullOrWhiteSpace(govData.NameEn)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Governorate, govId, "en", "Name", govData.NameEn));
 
             if (govData.Districts == null) continue;
 
@@ -94,9 +95,10 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
             foreach (var distData in govData.Districts)
             {
                 var distId = _guidGenerator.Create();
-                districts.Add(new District(distId, govId, distData.Id.ToString(), distData.NameAr, true, distOrder++));
-                translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.District, distId, "ar", distData.NameAr));
-                translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.District, distId, "en", distData.NameEn));
+                var distName = !string.IsNullOrWhiteSpace(distData.NameAr) ? distData.NameAr : (!string.IsNullOrWhiteSpace(distData.NameEn) ? distData.NameEn : "Unknown");
+                districts.Add(new District(distId, govId, distData.Id.ToString(), distName, true, distOrder++));
+                if (!string.IsNullOrWhiteSpace(distData.NameAr)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.District, distId, "ar", "Name", distData.NameAr));
+                if (!string.IsNullOrWhiteSpace(distData.NameEn)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.District, distId, "en", "Name", distData.NameEn));
 
                 if (distData.Uzlahs == null) continue;
 
@@ -104,9 +106,10 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
                 foreach (var uzlahData in distData.Uzlahs)
                 {
                     var subDistId = _guidGenerator.Create();
-                    subDistricts.Add(new SubDistrict(subDistId, distId, uzlahData.Id.ToString(), uzlahData.NameAr, true, subDistOrder++));
-                    translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.SubDistrict, subDistId, "ar", uzlahData.NameAr));
-                    translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.SubDistrict, subDistId, "en", uzlahData.NameEn));
+                    var uzlahName = !string.IsNullOrWhiteSpace(uzlahData.NameAr) ? uzlahData.NameAr : (!string.IsNullOrWhiteSpace(uzlahData.NameEn) ? uzlahData.NameEn : "Unknown");
+                    subDistricts.Add(new SubDistrict(subDistId, distId, uzlahData.Id.ToString(), uzlahName, true, subDistOrder++));
+                    if (!string.IsNullOrWhiteSpace(uzlahData.NameAr)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.SubDistrict, subDistId, "ar", "Name", uzlahData.NameAr));
+                    if (!string.IsNullOrWhiteSpace(uzlahData.NameEn)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.SubDistrict, subDistId, "en", "Name", uzlahData.NameEn));
 
                     if (uzlahData.Villages == null) continue;
 
@@ -114,9 +117,10 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
                     foreach (var vilData in uzlahData.Villages)
                     {
                         var vilId = _guidGenerator.Create();
-                        villages.Add(new Village(vilId, subDistId, vilData.Id.ToString(), vilData.NameAr, true, vilOrder++));
-                        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Village, vilId, "ar", vilData.NameAr));
-                        translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Village, vilId, "en", vilData.NameEn));
+                        var vilName = !string.IsNullOrWhiteSpace(vilData.NameAr) ? vilData.NameAr : (!string.IsNullOrWhiteSpace(vilData.NameEn) ? vilData.NameEn : "Unknown");
+                        villages.Add(new Village(vilId, subDistId, vilData.Id.ToString(), vilName, true, vilOrder++));
+                        if (!string.IsNullOrWhiteSpace(vilData.NameAr)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Village, vilId, "ar", "Name", vilData.NameAr));
+                        if (!string.IsNullOrWhiteSpace(vilData.NameEn)) translations.Add(new GeoTranslation(_guidGenerator.Create(), GeoEntityType.Village, vilId, "en", "Name", vilData.NameEn));
                     }
                 }
             }
@@ -130,7 +134,7 @@ public class GeoDirectoryDataSeedContributor : IDataSeedContributor, ITransientD
         await InsertInBatchesAsync(_translationRepository, translations);
     }
 
-    private async Task InsertInBatchesAsync<TEntity>(IRepository<TEntity, Guid> repository, List<TEntity> entities, int batchSize = 1000)
+    private async Task InsertInBatchesAsync<TEntity>(IRepository<TEntity, Guid> repository, List<TEntity> entities, int batchSize = 100)
         where TEntity : class, Volo.Abp.Domain.Entities.IEntity<Guid>
     {
         for (int i = 0; i < entities.Count; i += batchSize)

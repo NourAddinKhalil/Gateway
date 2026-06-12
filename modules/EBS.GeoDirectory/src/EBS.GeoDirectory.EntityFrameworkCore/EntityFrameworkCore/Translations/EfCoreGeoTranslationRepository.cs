@@ -33,9 +33,14 @@ public class EfCoreGeoTranslationRepository : EfCoreRepository<IGeoDirectoryDbCo
             .ToListAsync(GetCancellationToken(cancellationToken));
     }
 
-    public async Task<Dictionary<Guid, string>> GetNameDictionaryAsync(GeoEntityType entityType, IEnumerable<Guid> entityIds, string languageCode, CancellationToken cancellationToken = default)
+    public async Task<Dictionary<Guid, Dictionary<string, string>>> GetTranslationDictionaryAsync(GeoEntityType entityType, IEnumerable<Guid> entityIds, string languageCode, CancellationToken cancellationToken = default)
     {
         var list = await GetTranslationsByLanguageAsync(entityType, entityIds, languageCode, cancellationToken);
-        return list.ToDictionary(x => x.EntityId, x => x.Name);
+        
+        return list.GroupBy(x => x.EntityId)
+            .ToDictionary(
+                g => g.Key, 
+                g => g.ToDictionary(x => x.FieldName, x => x.Value)
+            );
     }
 }

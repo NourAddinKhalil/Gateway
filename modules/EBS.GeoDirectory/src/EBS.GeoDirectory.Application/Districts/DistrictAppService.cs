@@ -28,7 +28,7 @@ public class DistrictAppService : ApplicationService, IDistrictAppService
         var dto = ObjectMapper.Map<District, DistrictDto>(district);
 
         var translations = await _translationRepository.GetTranslationsAsync(GeoEntityType.District, id);
-        GeoTranslationHelper.ApplyTranslation(dto, translations, System.Globalization.CultureInfo.CurrentUICulture.Name, (d, name) => d.Name = name);
+        GeoTranslationHelper.ApplyTranslation(dto, translations, System.Globalization.CultureInfo.CurrentUICulture.Name, "Name", (d, name) => d.Name = name);
 
         return dto;
     }
@@ -47,8 +47,8 @@ public class DistrictAppService : ApplicationService, IDistrictAppService
         var dtos = ObjectMapper.Map<List<District>, List<DistrictDto>>(list);
 
         var ids = dtos.Select(x => x.Id).ToList();
-        var translations = await _translationRepository.GetNameDictionaryAsync(GeoEntityType.District, ids, System.Globalization.CultureInfo.CurrentUICulture.Name);
-        GeoTranslationHelper.ApplyTranslations(dtos, translations, x => x.Id, (x, name) => x.Name = name);
+        var translations = await _translationRepository.GetTranslationDictionaryAsync(GeoEntityType.District, ids, System.Globalization.CultureInfo.CurrentUICulture.Name);
+        GeoTranslationHelper.ApplyTranslations(dtos, translations, x => x.Id, "Name", (x, name) => x.Name = name);
 
         return new PagedResultDto<DistrictDto>(totalCount, dtos);
     }
@@ -68,10 +68,10 @@ public class DistrictAppService : ApplicationService, IDistrictAppService
         await _districtRepository.InsertAsync(district);
 
         if (!string.IsNullOrWhiteSpace(input.NameAr))
-            await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, district.Id, "ar", input.NameAr));
+            await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, district.Id, "ar", "Name", input.NameAr));
 
         if (!string.IsNullOrWhiteSpace(input.NameEn))
-            await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, district.Id, "en", input.NameEn));
+            await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, district.Id, "en", "Name", input.NameEn));
 
         return ObjectMapper.Map<District, DistrictDto>(district);
     }
@@ -91,13 +91,13 @@ public class DistrictAppService : ApplicationService, IDistrictAppService
 
         var existingTranslations = await _translationRepository.GetTranslationsAsync(GeoEntityType.District, id);
         
-        var arTrans = existingTranslations.FirstOrDefault(x => x.LanguageCode == "ar");
-        if (arTrans != null) { arTrans.Name = input.NameAr; await _translationRepository.UpdateAsync(arTrans); }
-        else if (!string.IsNullOrWhiteSpace(input.NameAr)) await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, id, "ar", input.NameAr));
+        var arTrans = existingTranslations.FirstOrDefault(x => x.LanguageCode == "ar" && x.FieldName == "Name");
+        if (arTrans != null) { arTrans.Value = input.NameAr; await _translationRepository.UpdateAsync(arTrans); }
+        else if (!string.IsNullOrWhiteSpace(input.NameAr)) await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, id, "ar", "Name", input.NameAr));
 
-        var enTrans = existingTranslations.FirstOrDefault(x => x.LanguageCode == "en");
-        if (enTrans != null) { enTrans.Name = input.NameEn; await _translationRepository.UpdateAsync(enTrans); }
-        else if (!string.IsNullOrWhiteSpace(input.NameEn)) await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, id, "en", input.NameEn));
+        var enTrans = existingTranslations.FirstOrDefault(x => x.LanguageCode == "en" && x.FieldName == "Name");
+        if (enTrans != null) { enTrans.Value = input.NameEn; await _translationRepository.UpdateAsync(enTrans); }
+        else if (!string.IsNullOrWhiteSpace(input.NameEn)) await _translationRepository.InsertAsync(new GeoTranslation(GuidGenerator.Create(), GeoEntityType.District, id, "en", "Name", input.NameEn));
 
         return ObjectMapper.Map<District, DistrictDto>(district);
     }
@@ -119,8 +119,8 @@ public class DistrictAppService : ApplicationService, IDistrictAppService
         var dtos = ObjectMapper.Map<List<District>, List<DistrictLookupDto>>(list);
         
         var ids = dtos.Select(x => x.Id).ToList();
-        var translations = await _translationRepository.GetNameDictionaryAsync(GeoEntityType.District, ids, System.Globalization.CultureInfo.CurrentUICulture.Name);
-        GeoTranslationHelper.ApplyTranslations(dtos, translations, x => x.Id, (x, name) => x.Name = name);
+        var translations = await _translationRepository.GetTranslationDictionaryAsync(GeoEntityType.District, ids, System.Globalization.CultureInfo.CurrentUICulture.Name);
+        GeoTranslationHelper.ApplyTranslations(dtos, translations, x => x.Id, "Name", (x, name) => x.Name = name);
         
         return dtos;
     }

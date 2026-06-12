@@ -26,9 +26,10 @@ public static class GeoDirectoryDbContextModelCreatingExtensions
             b.ConfigureByConvention();
             b.Property(x => x.EntityType).IsRequired().HasMaxLength(GeoTranslationConsts.MaxEntityTypeLength).HasConversion<string>();
             b.Property(x => x.LanguageCode).IsRequired().HasMaxLength(GeoTranslationConsts.MaxLanguageCodeLength);
-            b.Property(x => x.Name).IsRequired().HasMaxLength(GeoTranslationConsts.MaxNameLength);
+            b.Property(x => x.FieldName).IsRequired().HasMaxLength(GeoTranslationConsts.MaxFieldNameLength);
+            b.Property(x => x.Value).IsRequired().HasMaxLength(GeoTranslationConsts.MaxNameLength);
             
-            b.HasIndex(x => new { x.EntityType, x.EntityId, x.LanguageCode }).IsUnique();
+            b.HasIndex(x => new { x.EntityType, x.EntityId, x.LanguageCode, x.FieldName }).IsUnique();
             b.HasIndex(x => new { x.EntityId, x.LanguageCode });
         });
 

@@ -19,7 +19,10 @@ public interface IGeoTranslationRepository : IRepository<GeoTranslation, Guid>
         string languageCode, 
         CancellationToken cancellationToken = default);
 
-    Task<Dictionary<Guid, string>> GetNameDictionaryAsync(
+    /// <summary>
+    /// Returns a dictionary mapped as: EntityId -> (FieldName -> TranslatedValue)
+    /// </summary>
+    Task<Dictionary<Guid, Dictionary<string, string>>> GetTranslationDictionaryAsync(
         GeoEntityType entityType, 
         IEnumerable<Guid> entityIds, 
         string languageCode, 

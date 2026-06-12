@@ -287,12 +287,17 @@ namespace EBS.Gateway.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<string>("FieldName")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
                     b.Property<string>("LanguageCode")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Value")
                         .IsRequired()
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -301,7 +306,7 @@ namespace EBS.Gateway.Migrations
 
                     b.HasIndex("EntityId", "LanguageCode");
 
-                    b.HasIndex("EntityType", "EntityId", "LanguageCode")
+                    b.HasIndex("EntityType", "EntityId", "LanguageCode", "FieldName")
                         .IsUnique();
 
                     b.ToTable("GeoDirectoryTranslations", (string)null);
