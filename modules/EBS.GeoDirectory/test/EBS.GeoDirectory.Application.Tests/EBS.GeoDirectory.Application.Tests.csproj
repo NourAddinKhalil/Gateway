@@ -3,7 +3,7 @@
   <Import Project="..\..\common.props" />
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <RootNamespace>EBS.GeoDirectory</RootNamespace>
   </PropertyGroup>
@@ -11,6 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\EBS.GeoDirectory.Application\EBS.GeoDirectory.Application.csproj" />
     <ProjectReference Include="..\EBS.GeoDirectory.Domain.Tests\EBS.GeoDirectory.Domain.Tests.csproj" />
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1.0" />
   </ItemGroup>
 

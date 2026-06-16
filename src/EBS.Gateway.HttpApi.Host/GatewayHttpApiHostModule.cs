@@ -12,7 +12,7 @@ using EBS.Gateway.EntityFrameworkCore;
 using EBS.Gateway.MultiTenancy;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite;
 using Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite.Bundling;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using OpenIddict.Validation.AspNetCore;
 using Volo.Abp;
 using Volo.Abp.Account;
@@ -29,6 +29,7 @@ using Volo.Abp.Security.Claims;
 using Volo.Abp.Swashbuckle;
 using Volo.Abp.UI.Navigation.Urls;
 using Volo.Abp.VirtualFileSystem;
+using Microsoft.OpenApi;
 
 namespace EBS.Gateway;
 
@@ -64,6 +65,7 @@ public class GatewayHttpApiHostModule : AbpModule
         var hostingEnvironment = context.Services.GetHostingEnvironment();
 
         ConfigureAuthentication(context);
+        // (libs check removed) Ensure client libs are installed with 'abp install-libs' or copied into wwwroot/libs.
         ConfigureBundles();
         ConfigureUrls(configuration);
         ConfigureConventionalControllers();

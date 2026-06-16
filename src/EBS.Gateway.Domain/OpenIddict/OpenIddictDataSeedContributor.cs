@@ -180,7 +180,8 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
 
         if (!redirectUri.IsNullOrWhiteSpace() || !postLogoutRedirectUri.IsNullOrWhiteSpace())
         {
-            application.Permissions.Add(OpenIddictConstants.Permissions.Endpoints.Logout);
+            // OpenIddict newer versions may not define Endpoints.Logout constant; use literal permission string
+            application.Permissions.Add("endpoints:logout");
         }
 
         var buildInGrantTypes = new[] {
@@ -237,7 +238,8 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
             if (grantType == OpenIddictConstants.GrantTypes.DeviceCode)
             {
                 application.Permissions.Add(OpenIddictConstants.Permissions.GrantTypes.DeviceCode);
-                application.Permissions.Add(OpenIddictConstants.Permissions.Endpoints.Device);
+                // OpenIddict newer versions may not define Endpoints.Device constant; use literal permission string
+                application.Permissions.Add("endpoints:device");
             }
 
             if (grantType == OpenIddictConstants.GrantTypes.Implicit)
