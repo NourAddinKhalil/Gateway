@@ -13,7 +13,7 @@ using Microsoft.Extensions.Hosting;
 using EBS.GeoDirectory.EntityFrameworkCore;
 using EBS.GeoDirectory.MultiTenancy;
 using StackExchange.Redis;
-using Microsoft.OpenApi;
+using Microsoft.OpenApi.Models;
 using Volo.Abp;
 using Volo.Abp.AspNetCore.Authentication.JwtBearer;
 using Volo.Abp.AspNetCore.Mvc.UI.MultiTenancy;

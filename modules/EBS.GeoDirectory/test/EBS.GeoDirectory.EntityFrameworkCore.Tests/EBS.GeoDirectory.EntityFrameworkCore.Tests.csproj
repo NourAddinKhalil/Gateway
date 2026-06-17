@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.0.0" />
     <ProjectReference Include="..\..\src\EBS.GeoDirectory.EntityFrameworkCore\EBS.GeoDirectory.EntityFrameworkCore.csproj" />

@@ -11,7 +11,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\EBS.Gateway.EntityFrameworkCore\EBS.Gateway.EntityFrameworkCore.csproj" />
     <ProjectReference Include="..\EBS.Gateway.Application.Tests\EBS.Gateway.Application.Tests.csproj" />
-    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
     <PackageReference Include="Volo.Abp.EntityFrameworkCore.Sqlite" Version="10.4.1" />
   </ItemGroup>
 
